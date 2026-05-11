@@ -37,7 +37,9 @@ export function HostDashboard() {
             <img src={listing.img} alt={listing.title} />
             <h3>{listing.title}</h3>
             <p>{numeral(listing.price).format('$0')} night</p>
-            <p>{listing.status}</p>
+            <p>
+              Status: <span className="status-pill">{listing.status ?? 'published'}</span>
+            </p>
             <div className="action-row">
               <Link to={`/host/listings/${listing.id}/edit`}>Edit</Link>
               <Link to={`/listings/${listing.id}`}>View</Link>

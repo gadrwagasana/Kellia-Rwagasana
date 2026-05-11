@@ -102,7 +102,7 @@ async function mockRequest<T>(path: string, method: string, body?: unknown): Pro
     const nextListing: Listing = {
       ...(body as Listing),
       id: mockListings.length + 1,
-      status: 'pending',
+      status: 'published',
       hostId: 1,
       hostName: 'Morgan Host',
     };

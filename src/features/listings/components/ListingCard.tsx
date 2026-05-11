@@ -61,6 +61,7 @@ function ListingCardComponent({ listing, saved, onToggleSave }: ListingCardProps
         </p>
 
         <div className={styles.tags}>
+          {listing.status && <span className={clsx(styles.tag, styles.statusTag)}>{listing.status}</span>}
           {listing.superhost && <span className={clsx(styles.tag, styles.superhostTag)}>Superhost</span>}
           {listing.price > 300 && <span className={clsx(styles.tag, styles.luxuryTag)}>Luxury</span>}
           <span

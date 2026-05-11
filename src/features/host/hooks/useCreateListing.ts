@@ -12,8 +12,12 @@ export function useCreateListing() {
   return useMutation({
     mutationFn: (values: ListingFormValues) => api.post<Listing>('/api/listings', values),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['listings', 'mine'] });
-      toast.success('Listing submitted for approval');
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['listings'] }),
+        queryClient.invalidateQueries({ queryKey: ['listings', 'mine'] }),
+        queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] }),
+      ]);
+      toast.success('Listing created and published');
       navigate('/host');
     },
   });
